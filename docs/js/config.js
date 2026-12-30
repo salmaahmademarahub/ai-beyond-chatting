@@ -10,7 +10,7 @@ window.HUB_CONFIG = {
 
   // Contact details shown under "Get in touch". Empty ones stay hidden.
   contact: {
-    email: '',                        // name@example.com
+    email: 'hellosalmaemara@gmail.com',                  // name@example.com
     whatsapp: '@Salmaahmademara',     // WhatsApp username, copied when clicked
     whatsappLink: '',                 // optional https://wa.me/... link, opens a chat instead
     linkedin: ''                      // https://www.linkedin.com/in/...

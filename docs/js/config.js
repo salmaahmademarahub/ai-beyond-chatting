@@ -4,6 +4,6 @@ window.HUB_CONFIG = {
     email: 'hellosalmaemara@gmail.com',
     whatsapp: '@Salmaahmademara',     // WhatsApp username, copied when clicked
     whatsappLink: '',                 // optional https://wa.me/... link, opens a chat instead
-    linkedin: ''                      // https://www.linkedin.com/in/...
+    linkedin: 'https://www.linkedin.com/in/salma-emara-99331514a/'
   }
 };

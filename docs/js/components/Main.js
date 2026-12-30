@@ -233,22 +233,25 @@ Hub.define('Main', `
 <section id="abc-about" style="scroll-margin-top: 90px; background: #FFFFFF; border-radius: 32px; box-shadow: 0 4px 0 #E6D6E0; padding: clamp(28px, 5vw, 64px) clamp(20px, 5vw, 64px); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(400px, 100%), 1fr)); gap: 36px 64px">
 <div style="display: flex; flex-direction: column; align-items: flex-start; gap: 26px">
 <h2 style="margin: 0; font-weight: 800; font-size: clamp(30px, 4.2vw, 52px); line-height: 1.12; display: flex; flex-direction: column; align-items: flex-start">
-<span style="background: #EFEBFF; padding: 6px 18px 10px; transform: rotate(-1.5deg)">Hi, I'm</span>
+<span style="background: #EFEBFF; padding: 6px 18px 10px; transform: rotate(-1.5deg)">Hi, I’m</span>
 <span style="background: #EC4096; color: #FFFFFF; padding: 6px 22px 10px; margin-left: 18px; transform: rotate(1.2deg); box-shadow: 0 4px 0 #C42A79">Salma Emara.</span>
 </h2>
-<p style="margin: 0; font-size: 21px; font-weight: 600; line-height: 1.45; text-wrap: pretty">I'm a Gen Z strategist and the creator of AI Beyond Chatting.</p>
+<p style="margin: 0; font-size: 21px; font-weight: 600; line-height: 1.45; text-wrap: pretty">A Gen Z Strategist, Growth Marketer &amp; the creator of AI Beyond Chatting.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 8px; font-size: 14.5px; font-weight: 700">
-<span style="background: #D6CDFF; border-radius: 999px; padding: 6px 16px">Strategy</span>
-<span style="background: #FFC0DA; border-radius: 999px; padding: 6px 16px">Marketing</span>
-<span style="background: #FFE27A; border-radius: 999px; padding: 6px 16px">AI</span>
-<span style="background: #BDE8D3; border-radius: 999px; padding: 6px 16px">Gen Z</span>
-<span style="background: #FFCFA6; border-radius: 999px; padding: 6px 16px">Business Growth</span>
+<span style="background: #D6CDFF; border-radius: 999px; padding: 6px 16px">Business Strategy</span>
+<span style="background: #FFC0DA; border-radius: 999px; padding: 6px 16px">Growth Marketing</span>
+<span style="background: #FFE27A; border-radius: 999px; padding: 6px 16px">AI Transformation</span>
+<span style="background: #BDE8D3; border-radius: 999px; padding: 6px 16px">Gen Z Perspectives</span>
+<span style="background: #FFCFA6; border-radius: 999px; padding: 6px 16px">Future of Work</span>
 </div>
 </div>
 <div style="display: flex; flex-direction: column; gap: 20px; font-size: 16.5px; line-height: 1.7">
-<p style="margin: 0; text-wrap: pretty">I started working while I was still studying. For more than seven years, I've worked across business strategy, operations, marketing, partnerships, and brand experiences. Today, I work at one of Egypt's largest tech companies, where part of my job is helping teams put AI to work.</p>
-<p style="margin: 0; text-wrap: pretty">I built this hub around questions I ask on the job. Which campaign is worth testing? Does anyone still need that weekly report? Each resource gives you something you can try, adapt, and judge for yourself.</p>
-<p dir="rtl" lang="ar" style="margin: 0; font-family: 'IBM Plex Sans Arabic', sans-serif; font-weight: 700; font-size: 20px; line-height: 1.7; color: #C42A79">مؤمنة إن زكاة العلم نشره، وده سبب إني بدأت <bdi dir="ltr" style="white-space: nowrap; font-family: Poppins, sans-serif">AI Beyond Chatting</bdi>.</p>
+<p style="margin: 0; text-wrap: pretty">My journey started a little differently. While studying Physiotherapy, I was simultaneously building a career in business. Over the past 7+ years, I’ve worked across business strategy, growth, marketing, operations, strategic partnerships, and brand experiences.</p>
+<p style="margin: 0; text-wrap: pretty">As a Gen Zer navigating the business world, I’m particularly passionate about bridging the gap between generations, understanding how different generations think, work, and adapt, and bringing a fresh perspective to the future of business and work.</p>
+<p style="margin: 0; text-wrap: pretty">Today, I work at one of Egypt’s largest technology companies, where I also contribute to AI transformation, implementing and scaling AI-powered workflows, building smarter systems, and exploring new ways of working.</p>
+<p style="margin: 0; text-wrap: pretty">I created AI Beyond Chatting to share what I learn, experiment with, and implement in real life. Whether you’re Gen Z starting your career, a Millennial growing your business, or Gen X leading a team, I believe everyone deserves to understand how AI can work for them.</p>
+<p style="margin: 0; text-wrap: pretty">I’m still learning, building, and figuring things out along the way.</p>
+<p dir="rtl" lang="ar" style="margin: 0; font-family: 'IBM Plex Sans Arabic', sans-serif; font-weight: 700; font-size: 20px; line-height: 1.7; color: #C42A79">مؤمنة إن زكاة العلم نشره، وإن كل حاجة بنتعلمها ممكن تكون سبب في إننا نسهّل الطريق على حد تاني. وده سبب إني بدأت <bdi dir="ltr" style="white-space: nowrap; font-family: Poppins, sans-serif">AI Beyond Chatting</bdi>. 🤍</p>
 <sc-if value="{{ contact.any }}">
 <div id="abc-contact">
 <h3 style="margin: 6px 0 12px; font-weight: 800; font-size: 20px; line-height: 1.3">Get in touch</h3>

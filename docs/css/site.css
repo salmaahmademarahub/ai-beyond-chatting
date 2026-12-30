@@ -16,12 +16,12 @@ a{color:#C42A79}a:hover{color:#22102F}
 .abc-strip{scrollbar-width:thin;scrollbar-color:#EC4096 #22102F}
 
 /* The page behind an open dialog stays put. */
-html:has(.abc-overlay),html:has(.abc-gate){overflow:hidden}
+html:has(.abc-overlay){overflow:hidden}
 
 /* Printing an open resource prints only that resource. */
 @media print{
   *{print-color-adjust:exact;-webkit-print-color-adjust:exact}
-  .abc-toast,.abc-gate,.abc-bar{display:none!important}
+  .abc-toast,.abc-bar{display:none!important}
   html:has(.abc-overlay){overflow:visible}
   .abc:has(.abc-overlay)>header,.abc:has(.abc-overlay)>main,.abc:has(.abc-overlay)>footer{display:none!important}
   .abc-overlay{position:static!important;overflow:visible!important;padding:0!important;background:none!important}

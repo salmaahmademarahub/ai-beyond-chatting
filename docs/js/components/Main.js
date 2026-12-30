@@ -94,7 +94,7 @@ Hub.define('Main', `
 <div style="width: 100%; max-width: 440px; box-sizing: border-box; background: #38224A; border-radius: 22px; padding: 20px 22px; display: flex; flex-direction: column; gap: 12px">
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 14px; font-weight: 700; font-size: 15px"><span>Your progress</span><span>{{ progressText }}</span></div>
 <div role="progressbar" aria-label="Resources opened" aria-valuemin="0" aria-valuemax="11" aria-valuenow="{{ openedCount }}" style="height: 14px; border-radius: 999px; background: #22102F; overflow: hidden"><div style="height: 100%; width: {{ progressPct }}; background: #EC4096; border-radius: 999px"></div></div>
-<div style="font-size: 14.5px">{{ progressMsg }}<sc-if value="{{ allOpened }}"> <span lang="ar" dir="rtl" style="font-family: 'IBM Plex Sans Arabic', sans-serif; font-weight: 600">زكاة العلم نشره</span>: share it with a friend.</sc-if></div>
+<div style="font-size: 14.5px">{{ progressMsg }}<sc-if value="{{ allOpened }}"> Share it with a friend.</sc-if></div>
 </div>
 </div>
 <div style="display: flex; flex-direction: column; gap: 30px">
@@ -270,7 +270,7 @@ Hub.define('Main', `
 <footer inert="{{ hasModal }}" style="background: #22102F; color: #FFFFFF">
 <div style="max-width: 1200px; margin: 0 auto; padding: 32px 20px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px; font-weight: 700; font-size: 16px">
 <img src="assets/logo.png" alt="" style="width: 60px; height: 59px; object-fit: contain">
-<span>AI Beyond Chatting</span><span aria-hidden="true">·</span><span lang="ar" dir="rtl" style="font-family: 'IBM Plex Sans Arabic', sans-serif">زكاة العلم نشره</span>
+<span>AI Beyond Chatting</span>
 </div>
 </footer>
 

@@ -251,7 +251,6 @@ Hub.define('Main', `
 <p style="margin: 0; text-wrap: pretty">Today, I work at one of Egypt’s largest technology companies, where I also contribute to AI transformation, implementing and scaling AI-powered workflows, building smarter systems, and exploring new ways of working.</p>
 <p style="margin: 0; text-wrap: pretty">I created AI Beyond Chatting to share what I learn, experiment with, and implement in real life. Whether you’re Gen Z starting your career, a Millennial growing your business, or Gen X leading a team, I believe everyone deserves to understand how AI can work for them.</p>
 <p style="margin: 0; text-wrap: pretty">I’m still learning, building, and figuring things out along the way.</p>
-<p dir="rtl" lang="ar" style="margin: 0; font-family: 'IBM Plex Sans Arabic', sans-serif; font-weight: 700; font-size: 20px; line-height: 1.7; color: #C42A79">مؤمنة إن زكاة العلم نشره، وإن كل حاجة بنتعلمها ممكن تكون سبب في إننا نسهّل الطريق على حد تاني. وده سبب إني بدأت <bdi dir="ltr" style="white-space: nowrap; font-family: Poppins, sans-serif">AI Beyond Chatting</bdi>. 🤍</p>
 <sc-if value="{{ contact.any }}">
 <div id="abc-contact">
 <h3 style="margin: 6px 0 12px; font-weight: 800; font-size: 20px; line-height: 1.3">Get in touch</h3>

@@ -147,7 +147,7 @@ Hub.define('Main', `
 
 <section id="abc-kits" style="scroll-margin-top: 90px">
 <h2 style="margin: 0 0 22px; width: fit-content; font-weight: 800; font-size: clamp(27px, 3.4vw, 42px); line-height: 1.15; background: #EC4096; color: #FFFFFF; padding: 6px 22px 10px; transform: rotate(1.2deg); box-shadow: 0 3px 0 #C42A79">The kits</h2>
-<p style="margin: 0 0 32px; font-size: 18px; font-weight: 500; max-width: 760px; text-wrap: pretty">Flip through every page here, then add your email to download the PDF.</p>
+<p style="margin: 0 0 32px; font-size: 18px; font-weight: 500; max-width: 760px; text-wrap: pretty">Flip through every page here, or download the PDF.</p>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(500px, 100%), 1fr)); gap: 24px">
 <article style="background: #FFFFFF; border-radius: 28px; box-shadow: 0 4px 0 #E6D6E0; padding: clamp(24px, 2.8vw, 34px); display: flex; flex-wrap: wrap; gap: 32px 34px">
 <div style="position: relative; flex: 0 1 180px; align-self: flex-start">
@@ -296,25 +296,6 @@ Hub.define('Main', `
 </div>
 </sc-if>
 
-<sc-if value="{{ hasGate }}">
-<div class="abc-gate" onClick="{{ gateBackdrop }}" onKeyDown="{{ onKey }}" style="position: fixed; inset: 0; z-index: 60; overflow-y: auto; background: rgba(34,16,47,.72); padding: 32px 14px; box-sizing: border-box">
-<form novalidate="" onSubmit="{{ submitGate }}" role="dialog" aria-modal="true" aria-label="Get your free download" style="position: relative; max-width: 480px; box-sizing: border-box; margin: 4vh auto 0; background: #FFFFFF; border-radius: 28px; padding: 32px clamp(20px, 6vw, 36px) 34px; display: flex; flex-direction: column; gap: 18px">
-<button type="button" onClick="{{ closeGate }}" aria-label="Close" style="position: absolute; top: 14px; right: 14px; width: 44px; height: 44px; border: 0; border-radius: 50%; background: #EFEBFF; color: #22102F; display: grid; place-items: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20"></path></svg></button>
-<h2 style="margin: 0; padding-right: 44px; font-weight: 800; font-size: 28px; line-height: 1.2">Get your free download</h2>
-<div style="align-self: flex-start; background: #EC4096; color: #FFFFFF; font-weight: 800; font-size: 19px; line-height: 1.3; padding: 6px 16px 8px; transform: rotate(-1.2deg); box-shadow: 0 3px 0 #C42A79">{{ gateTitle }}</div>
-<p style="margin: 0; font-size: 15.5px">Add your email to download the PDF. You'll only be asked once.</p>
-<label style="display: flex; flex-direction: column; gap: 6px; font-weight: 700; font-size: 15px"><span>Email</span><input ref="{{ emailRef }}" type="email" autocomplete="email" value="{{ email }}" onChange="{{ onEmail }}" aria-invalid="{{ emailBad }}" style="min-height: 48px; box-sizing: border-box; width: 100%; padding: 0 16px; border: 2px solid #22102F; border-radius: 14px; font-size: 16px; color: #22102F; background: #FFFFFF"></label>
-<sc-if value="{{ emailBad }}"><div role="alert" style="margin-top: -10px; color: #B3172A; font-weight: 600; font-size: 14.5px">Enter a valid email address.</div></sc-if>
-<label style="display: flex; flex-direction: column; gap: 6px; font-weight: 700; font-size: 15px"><span>Name (optional)</span><input type="text" autocomplete="name" value="{{ name }}" onChange="{{ onName }}" style="min-height: 48px; box-sizing: border-box; width: 100%; padding: 0 16px; border: 2px solid #22102F; border-radius: 14px; font-size: 16px; color: #22102F; background: #FFFFFF"></label>
-<label style="display: flex; gap: 14px; background: #FFF1C2; border-radius: 16px; padding: 14px 16px; font-size: 14.5px; line-height: 1.5; cursor: pointer"><input type="checkbox" checked="{{ consent }}" onChange="{{ onConsent }}" style="flex: none; width: 24px; height: 24px; margin: 0; accent-color: #C42A79"><span>Share my email with Salma Emara, who runs AI Beyond Chatting, so she can send me new kits. Other visitors can't see it.</span></label>
-<sc-if value="{{ consentBad }}"><div role="alert" style="margin-top: -10px; color: #B3172A; font-weight: 600; font-size: 14.5px">Tick the box to share your email.</div></sc-if>
-<input type="checkbox" name="botcheck" tabindex="-1" aria-hidden="true" autocomplete="off" style="display: none">
-<sc-if value="{{ sendFailed }}"><div role="alert" style="color: #B3172A; font-weight: 600; font-size: 14.5px">We couldn't save your email, so the download hasn't started. Please try again.</div></sc-if>
-<button type="submit" disabled="{{ sending }}" style="min-height: 52px; border: 0; border-radius: 999px; background: #C42A79; color: #FFFFFF; font-weight: 700; font-size: 17px">{{ sendLabel }}</button>
-</form>
-</div>
-</sc-if>
-
 <div class="abc-toast" role="status" aria-live="polite" style="position: fixed; left: 0; right: 0; bottom: 26px; z-index: 80; display: flex; justify-content: center; pointer-events: none"><sc-if value="{{ hasToast }}"><span style="background: #22102F; color: #FFFFFF; border: 2px solid #FFFFFF; border-radius: 999px; padding: 10px 24px; font-weight: 700; font-size: 15px">{{ toastText }}</span></sc-if></div>
 </div>
 `, (DCLogic) => {
@@ -342,21 +323,11 @@ const TOPICS = [
 const load = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } };
 const store = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
 
-// Sends to the Google Sheet set in config.js, or to serve.py when none is set.
-// text/plain on purpose: Apps Script can't answer the extra check browsers make before sending JSON.
-async function sendSignup(signup) {
-  const url = window.HUB_CONFIG.signupSheetUrl.trim() || '/api/signup';
-  const r = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(signup) });
-  const reply = await r.json();
-  if (!r.ok || !reply.success) throw new Error(reply.message || 'HTTP ' + r.status);
-}
-
 class Component extends DCLogic {
   constructor(props) {
     super(props);
-    this.state = { view: null, open: null, sending: false, sendFailed: false, query: '', topic: null, type: 'All', sort: 'new', saved: load('abc.saved', []), opened: load('abc.opened', []), quizTopic: null, quizTime: null, gate: null, email: '', name: '', consent: false, tried: false, toast: '' };
+    this.state = { view: null, open: null, query: '', topic: null, type: 'All', sort: 'new', saved: load('abc.saved', []), opened: load('abc.opened', []), quizTopic: null, quizTime: null, toast: '' };
     this.closeRef = (el) => { this.closeEl = el; };
-    this.emailRef = (el) => { this.emailEl = el; };
   }
   componentDidMount() {
     this.onHash = () => this.route();
@@ -368,7 +339,7 @@ class Component extends DCLogic {
   route() {
     const [page, id] = location.hash.replace(/^#\/?/, '').split('/');
     if (page === 'resource' && RES.some((r) => r.id === id)) { if (this.state.open !== id) this.showRes(id); return; }
-    this.setState({ view: page === 'library' || page === 'saved' ? page : 'home', gate: null });
+    this.setState({ view: page === 'library' || page === 'saved' ? page : 'home' });
     if (this.state.open) this.hideRes();
     document.title = SITE_TITLE;
   }
@@ -403,14 +374,7 @@ class Component extends DCLogic {
     store('abc.saved', saved); this.setState({ saved }); this.toast(has ? 'Removed from saved' : 'Saved');
   }
   pdf(id) {
-    if (load('abc.signup', null)) return this.download(id);
-    this.setState({ gate: id, tried: false, sendFailed: false });
-    setTimeout(() => { if (this.emailEl) this.emailEl.focus({ preventScroll: true }); }, 60);
-  }
-  download(id) {
     const r = RES.find((x) => x.id === id);
-    const s = load('abc.signup', null);
-    if (s && !s.items.includes(r.title)) store('abc.signup', { ...s, items: [...s.items, r.title] });
     if (r.pdf) { const a = document.createElement('a'); a.href = r.pdf; a.download = r.file; a.target = '_blank'; a.rel = 'noopener'; a.click(); return this.toast('Download started'); }
     // No ready-made PDF: print the open resource, with the visitor's own answers in it.
     this.toast('Choose “Save as PDF”');
@@ -423,7 +387,6 @@ class Component extends DCLogic {
   renderVals() {
     const s = this.state;
     const view = s.view || 'home';
-    const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(s.email.trim());
     const go = (v) => () => { this.setView(v, { topic: null, query: '', type: 'All' }); this.top(); };
     const jump = (id) => () => { this.setView('home'); this.scrollTo(id); };
     const nav = [['Home', go('home'), view === 'home'], ['Library', go('library'), view === 'library'], ['Saved (' + s.saved.length + ')', go('saved'), view === 'saved'], ['Kits', jump('abc-kits'), false], ['About', jump('abc-about'), false]]
@@ -450,7 +413,6 @@ class Component extends DCLogic {
     }
     const n = s.opened.length, total = RES.length;
     const cur = s.open ? this.card(RES.find((r) => r.id === s.open)) : {};
-    const gate = s.gate && RES.find((r) => r.id === s.gate);
     const c = window.HUB_CONFIG.contact;
     const contact = { ...c, any: !!(c.email || c.whatsapp || c.whatsappLink || c.linkedin), mailto: 'mailto:' + c.email, copyLabel: 'Copy WhatsApp username ' + c.whatsapp,
       copyWhatsapp: c.whatsapp && !c.whatsappLink ? () => navigator.clipboard.writeText(c.whatsapp).then(() => this.toast('WhatsApp username copied'), () => this.toast(c.whatsapp)) : null };
@@ -469,29 +431,11 @@ class Component extends DCLogic {
       chips, hasChips: chips.length > 0, results: list.map((r) => this.card(r)), isEmpty: !list.length,
       emptyText: view === 'saved' && !s.saved.length ? 'Nothing saved yet. Tap the bookmark on any resource to keep it here.' : 'No resources match. Try another word or filter.',
       clearAll: go('library'),
-      hasModal: !!(s.open || s.gate), sending: s.sending, sendFailed: s.sendFailed, sendLabel: s.sending ? 'One moment…' : 'Get the PDF',
+      hasModal: !!s.open,
       hasOpen: !!s.open, cur, is: s.open ? { [s.open]: true } : {}, close: () => this.closeRes(), closeRef: this.closeRef,
       backdrop: (e) => { if (e.target === e.currentTarget) this.closeRes(); },
-      onKey: (e) => { if (e.key !== 'Escape') return; e.stopPropagation(); if (s.gate) this.setState({ gate: null }); else this.closeRes(); },
-      pdfCur: () => this.pdf(s.open), toast: (t) => this.toast(t), hasToast: !!s.toast, toastText: s.toast,
-      hasGate: !!gate, gateTitle: gate ? gate.title : '', closeGate: () => this.setState({ gate: null }), emailRef: this.emailRef,
-      gateBackdrop: (e) => { if (e.target === e.currentTarget) this.setState({ gate: null }); },
-      email: s.email, onEmail: (e) => this.setState({ email: e.target.value }), name: s.name, onName: (e) => this.setState({ name: e.target.value }),
-      consent: s.consent, onConsent: (e) => this.setState({ consent: e.target.checked }),
-      emailBad: s.tried && !emailOk, consentBad: s.tried && !s.consent,
-      submitGate: (e) => {
-        e.preventDefault();
-        if (s.sending) return;
-        if (!emailOk || !s.consent) return this.setState({ tried: true });
-        const id = s.gate;
-        const signup = { email: s.email.trim(), name: s.name.trim(), time: new Date().toISOString() };
-        this.setState({ sending: true, sendFailed: false });
-        sendSignup({ ...signup, resource: gate.title, botcheck: e.currentTarget.elements.botcheck.checked })
-          .then(() => {
-            store('abc.signup', { ...signup, items: [] });
-            this.setState({ sending: false, gate: null }); this.download(id);
-          }, (err) => { console.error('Sign-up not sent:', err.message); this.setState({ sending: false, sendFailed: true }); });
-      }
+      onKey: (e) => { if (e.key !== 'Escape') return; e.stopPropagation(); this.closeRes(); },
+      pdfCur: () => this.pdf(s.open), toast: (t) => this.toast(t), hasToast: !!s.toast, toastText: s.toast
     };
   }
 }

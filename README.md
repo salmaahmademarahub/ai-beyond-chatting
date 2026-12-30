@@ -8,4 +8,4 @@ To run it on your own computer, use `python3 serve.py`, then open http://localho
 - `docs/js/components/` has one file per screen; the resource list is at the top of `Main.js`.
 - `docs/js/config.js` holds the contact details shown under "Get in touch".
 - Every resource has its own link, such as `#/resource/time`.
-- The two kits download as PDFs. The other resources open the print window, where visitors can choose "Save as PDF".
+- The three kits download as PDFs. The other resources open the print window, where visitors can choose "Save as PDF".

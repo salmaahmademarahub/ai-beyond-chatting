@@ -22,7 +22,6 @@ Hub.define('Main', `
 
 <section style="border-radius: 32px; overflow: hidden; padding: clamp(32px, 5vw, 64px) clamp(20px, 5vw, 64px); background: #FFC9DE radial-gradient(circle,#F7A9C9 2.4px,transparent 2.8px) 0 0/30px 30px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(440px, 100%), 1fr)); gap: 48px 40px; align-items: center">
 <div style="display: flex; flex-direction: column; align-items: flex-start; gap: 24px">
-<div style="background: #22102F; color: #FFFFFF; border-radius: 999px; padding: 8px 18px; font-weight: 700; font-size: 14px; display: flex; align-items: center; gap: 9px"><svg width="14" height="14" viewBox="0 0 24 24" fill="#FF8A2B" aria-hidden="true"><path d="M12 0l3.4 8.6L24 12l-8.6 3.4L12 24l-3.4-8.6L0 12l8.6-3.4z"></path></svg><span>The Practical AI Series</span></div>
 <h1 style="margin: 0; font-weight: 800; font-size: clamp(38px, 6.2vw, 80px); line-height: 1.08; letter-spacing: -0.02em; display: flex; flex-direction: column; align-items: flex-start">
 <span style="display: inline-block; background: #FFFFFF; padding: 8px 22px 12px; transform: rotate(-1.5deg); box-shadow: 0 5px 0 #E39ABB; white-space: nowrap">AI Learning</span>
 <span style="display: inline-block; background: #EC4096; color: #FFFFFF; padding: 8px 26px 12px; margin: -4px 0 0 clamp(20px, 5vw, 72px); transform: rotate(1.2deg); box-shadow: 0 5px 0 #C42A79">Hub</span>
@@ -77,9 +76,9 @@ Hub.define('Main', `
 </section>
 
 <section aria-label="In numbers" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr)); gap: 16px">
-<div style="background: #FFFFFF; border-radius: 22px; box-shadow: 0 4px 0 #E6D6E0; padding: 18px 22px 20px"><div style="font-weight: 800; font-size: 44px; line-height: 1.15; color: #C42A79">2</div><div style="font-weight: 500; font-size: 15px; line-height: 1.4">downloadable kits</div></div>
-<div style="background: #FFFFFF; border-radius: 22px; box-shadow: 0 4px 0 #E6D6E0; padding: 18px 22px 20px"><div style="font-weight: 800; font-size: 44px; line-height: 1.15; color: #4E2EE2">30</div><div style="font-weight: 500; font-size: 15px; line-height: 1.4">designed PDF pages</div></div>
-<div style="background: #FFFFFF; border-radius: 22px; box-shadow: 0 4px 0 #E6D6E0; padding: 18px 22px 20px"><div style="font-weight: 800; font-size: 44px; line-height: 1.15; color: #C9560A">30+</div><div style="font-weight: 500; font-size: 15px; line-height: 1.4">ready-to-copy prompts</div></div>
+<div style="background: #FFFFFF; border-radius: 22px; box-shadow: 0 4px 0 #E6D6E0; padding: 18px 22px 20px"><div style="font-weight: 800; font-size: 44px; line-height: 1.15; color: #C42A79">3</div><div style="font-weight: 500; font-size: 15px; line-height: 1.4">downloadable kits</div></div>
+<div style="background: #FFFFFF; border-radius: 22px; box-shadow: 0 4px 0 #E6D6E0; padding: 18px 22px 20px"><div style="font-weight: 800; font-size: 44px; line-height: 1.15; color: #4E2EE2">52</div><div style="font-weight: 500; font-size: 15px; line-height: 1.4">designed PDF pages</div></div>
+<div style="background: #FFFFFF; border-radius: 22px; box-shadow: 0 4px 0 #E6D6E0; padding: 18px 22px 20px"><div style="font-weight: 800; font-size: 44px; line-height: 1.15; color: #C9560A">40+</div><div style="font-weight: 500; font-size: 15px; line-height: 1.4">ready-to-copy prompts</div></div>
 <div style="background: #FFFFFF; border-radius: 22px; box-shadow: 0 4px 0 #E6D6E0; padding: 18px 22px 20px"><div style="font-weight: 800; font-size: 44px; line-height: 1.15; color: #0E7F54">6</div><div style="font-weight: 500; font-size: 15px; line-height: 1.4">interactive tools</div></div>
 </section>
 </div>
@@ -93,7 +92,7 @@ Hub.define('Main', `
 <p style="margin: 0; font-size: 17px; font-weight: 500; max-width: 420px; text-wrap: pretty">Answer two quick questions and get the resources that fit you best.</p>
 <div style="width: 100%; max-width: 440px; box-sizing: border-box; background: #38224A; border-radius: 22px; padding: 20px 22px; display: flex; flex-direction: column; gap: 12px">
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 14px; font-weight: 700; font-size: 15px"><span>Your progress</span><span>{{ progressText }}</span></div>
-<div role="progressbar" aria-label="Resources opened" aria-valuemin="0" aria-valuemax="11" aria-valuenow="{{ openedCount }}" style="height: 14px; border-radius: 999px; background: #22102F; overflow: hidden"><div style="height: 100%; width: {{ progressPct }}; background: #EC4096; border-radius: 999px"></div></div>
+<div role="progressbar" aria-label="Resources opened" aria-valuemin="0" aria-valuemax="12" aria-valuenow="{{ openedCount }}" style="height: 14px; border-radius: 999px; background: #22102F; overflow: hidden"><div style="height: 100%; width: {{ progressPct }}; background: #EC4096; border-radius: 999px"></div></div>
 <div style="font-size: 14.5px">{{ progressMsg }}<sc-if value="{{ allOpened }}"> Share it with a friend.</sc-if></div>
 </div>
 </div>
@@ -147,8 +146,24 @@ Hub.define('Main', `
 
 <section id="abc-kits" style="scroll-margin-top: 90px">
 <h2 style="margin: 0 0 22px; width: fit-content; font-weight: 800; font-size: clamp(27px, 3.4vw, 42px); line-height: 1.15; background: #EC4096; color: #FFFFFF; padding: 6px 22px 10px; transform: rotate(1.2deg); box-shadow: 0 3px 0 #C42A79">The kits</h2>
-<p style="margin: 0 0 32px; font-size: 18px; font-weight: 500; max-width: 760px; text-wrap: pretty">Flip through every page here, or download the PDF.</p>
+<p style="margin: 0 0 32px; font-size: 18px; font-weight: 500; max-width: 760px; text-wrap: pretty">Read every kit here, or download the PDF.</p>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(500px, 100%), 1fr)); gap: 24px">
+<article style="grid-column: 1 / -1; background: #FFFFFF; border-radius: 28px; box-shadow: 0 4px 0 #E6D6E0; padding: clamp(24px, 2.8vw, 34px); display: flex; flex-wrap: wrap; gap: 32px 34px">
+<div style="position: relative; flex: 0 1 180px; align-self: flex-start">
+<img src="assets/kits/ve-01.jpg" alt="Cover of the AI-Powered Video Editing Kit" style="display: block; width: 100%; aspect-ratio: 900 / 1273; border-radius: 12px; transform: rotate(-3deg); box-shadow: 0 6px 0 #E6D6E0">
+<span style="position: absolute; top: -12px; right: -14px; background: #E2263A; color: #FFFFFF; font-weight: 800; font-size: 16px; letter-spacing: .04em; padding: 4px 12px; transform: rotate(6deg)">NEW</span>
+</div>
+<div style="flex: 1 1 250px; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 14px">
+<span style="background: #FFC0DA; border-radius: 999px; padding: 4px 14px; font-size: 13.5px; font-weight: 700">Marketing</span>
+<h3 style="margin: 0; font-weight: 800; font-size: 26px; line-height: 1.2; text-wrap: balance">AI-Powered Video Editing Kit</h3>
+<div style="font-size: 14px; font-weight: 600; color: #4A3858">22 pages · 14 prompts · A4 PDF</div>
+<p style="margin: 0 0 6px; font-size: 15.5px; text-wrap: pretty">The complete setup, prompts, skills, and workflows you need to start editing your videos using AI, from raw footage to ready-to-publish reels.</p>
+<div style="margin-top: auto; display: flex; flex-wrap: wrap; gap: 10px">
+<button onClick="{{ openVideo }}" style="min-height: 48px; padding: 0 18px; border: 0; border-radius: 999px; background: #22102F; color: #FFFFFF; font-weight: 700; font-size: 15px">Open the kit</button>
+<button onClick="{{ pdfVideo }}" style="min-height: 48px; padding: 0 15px; border: 2px solid #22102F; border-radius: 999px; background: transparent; color: #22102F; font-weight: 700; font-size: 15px">Download PDF</button>
+</div>
+</div>
+</article>
 <article style="background: #FFFFFF; border-radius: 28px; box-shadow: 0 4px 0 #E6D6E0; padding: clamp(24px, 2.8vw, 34px); display: flex; flex-wrap: wrap; gap: 32px 34px">
 <div style="position: relative; flex: 0 1 180px; align-self: flex-start">
 <img src="assets/kits/mk-01.jpg" alt="Cover of the AI-Powered Marketing Kit" style="display: block; width: 100%; aspect-ratio: 900 / 1273; border-radius: 12px; transform: rotate(-3deg); box-shadow: 0 6px 0 #E6D6E0">
@@ -292,6 +307,7 @@ Hub.define('Main', `
 <sc-if value="{{ is.formats }}"><dc-import name="Three-Formats" notify="{{ toast }}"></dc-import></sc-if>
 <sc-if value="{{ is.weekly }}"><dc-import name="Weekly-Report" notify="{{ toast }}"></dc-import></sc-if>
 <sc-if value="{{ is.skills }}"><dc-import name="Five-Skills" notify="{{ toast }}"></dc-import></sc-if>
+<sc-if value="{{ is.video }}"><dc-import name="Video-Editing-Kit" notify="{{ toast }}"></dc-import></sc-if>
 <sc-if value="{{ is.mk }}"><dc-import name="Kit-Viewer" kit="mk"></dc-import></sc-if>
 <sc-if value="{{ is.cs }}"><dc-import name="Kit-Viewer" kit="cs"></dc-import></sc-if>
 </div>
@@ -304,6 +320,7 @@ Hub.define('Main', `
 const SITE_TITLE = 'AI Beyond Chatting · Learning Hub';
 const BADGE = { 'AI Essentials': '#D6CDFF', 'Marketing': '#FFC0DA', 'Productivity': '#FFE27A', 'Career Growth': '#BDE8D3' };
 const RES = [
+  { id: 'video', date: '2026-12-30', title: 'AI-Powered Video Editing Kit', topic: 'Marketing', type: 'Kit', desc: 'The complete setup, prompts, skills, and workflows you need to start editing your videos using AI, from raw footage to ready-to-publish reels.', pdf: 'assets/AI-Powered-Video-Editing-Kit.pdf', file: 'AI-Powered-Video-Editing-Kit.pdf' },
   { id: 'mk', date: '2026-12-30', title: 'AI-Powered Marketing Kit', topic: 'Marketing', type: 'Kit', desc: 'From strategy to creative production and execution: 8 Skills, 6 context templates, 8 documents, 6 workflows, 24 prompts and the FLOW case study.', pdf: 'assets/AI-Powered-Marketing-Kit.pdf', file: 'AI-Powered-Marketing-Kit.pdf' },
   { id: 'paradox', date: '2026-12-30', title: 'The AI Productivity Paradox', topic: 'Productivity', type: 'Prompt', desc: 'Are you saving time with AI or creating more work? Audit your workload and reclaim your time.' },
   { id: 'cs', date: '2026-12-29', title: 'Your AI Career Strategist', topic: 'Career Growth', type: 'Kit', desc: 'One prompt, seven outputs: map how AI changes your job, score your five core skills and build a 30-day roadmap.', pdf: 'assets/AI-Career-Strategist.pdf', file: 'AI-Career-Strategist.pdf' },
@@ -409,7 +426,7 @@ class Component extends DCLogic {
       const inTopic = RES.filter((r) => r.topic === s.quizTopic);
       const rank = times[s.quizTime];
       quiz = inTopic.filter((r) => rank.includes(r.type)).sort((a, b) => rank.indexOf(a.type) - rank.indexOf(b.type));
-      if (s.quizTime === 'A whole evening' && !quiz.some((r) => r.type === 'Kit')) quiz = [...quiz.slice(0, 1), RES[0]];
+      if (s.quizTime === 'A whole evening' && !quiz.some((r) => r.type === 'Kit')) quiz = [...quiz.slice(0, 1), RES.find((r) => r.id === 'mk')];
       if (!quiz.length) quiz = inTopic;
       quiz = quiz.slice(0, 2);
     }
@@ -426,7 +443,7 @@ class Component extends DCLogic {
       progressMsg: n === 0 ? 'Open a resource to start your streak.' : n < 3 ? 'Nice start. Keep exploring.' : n < total ? 'You\'re on a roll. A few more to go.' : 'You opened everything.',
       q1, q2, hasQuiz: quiz.length > 0, quizCards: quiz.map((r) => this.card(r)),
       topics: TOPICS.map((t) => ({ ...t, count: RES.filter((r) => r.topic === t.name).length + ' resources', go: () => { this.setView('library', { topic: t.name, type: 'All', query: '' }); this.top(); } })),
-      openMk: () => this.openRes('mk'), openCs: () => this.openRes('cs'), pdfMk: () => this.pdf('mk'), pdfCs: () => this.pdf('cs'),
+      openVideo: () => this.openRes('video'), pdfVideo: () => this.pdf('video'), openMk: () => this.openRes('mk'), openCs: () => this.openRes('cs'), pdfMk: () => this.pdf('mk'), pdfCs: () => this.pdf('cs'),
       libTitle: view === 'saved' ? 'Saved' : 'All resources',
       filters: ['All', 'Kits', 'Guides', 'Prompts', 'Templates'].map((label) => { const on = s.type === label; return { label, on, bg: on ? '#22102F' : '#FFFFFF', color: on ? '#FFFFFF' : '#22102F', pick: () => this.setState({ type: label }) }; }),
       sort: s.sort, onSort: (e) => this.setState({ sort: e.target.value }),
